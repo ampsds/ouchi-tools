@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>はみがきシール台紙メーカー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--mint:#3FB8A6;--deep:#23766A;--sun:#FFC93C;--ink:#3A3530;--bg:#EEF6F4}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Maru Gothic',sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 'Kiwi Maru',serif}
+h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg label{font-family:'Yusei Magic','Kiwi Maru',sans-serif;font-weight:400!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 操作パネル */
@@ -54,14 +55,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Maru Goth
 .reward span{font-size:20px;font-weight:900;white-space:nowrap}
 .reward .box{flex:1;height:44px;background:#fff;border-radius:12px;border:2px dashed #E0B530;display:flex;align-items:center;padding:0 14px;font-size:20px;font-weight:900;overflow:hidden;white-space:nowrap}
 
-@page{size:A4;margin:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mbox p{margin:0}.mbox img{width:100%;border:1px solid #ddd;border-radius:8px}
+.mbox a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center}
+@page{size:A4;margin:8mm}
 @media print{
-  body{background:#fff}
-  .panel{display:none}
+  html,body{background:#fff;margin:0;padding:0;height:auto}
+  .panel,.modal{display:none!important}
   .app{padding:0;display:block}
   .stage{max-width:none}
-  .wrap{height:auto!important}
-  .sheet{position:static;transform:none!important;box-shadow:none;width:210mm;height:297mm}
+  .wrap{height:auto!important;width:auto!important}
+  /* iPhone はプリンターの余白を必ず入れるので、余白があっても1枚に収まる大きさに縮める */
+  .sheet{position:relative;transform:none!important;box-shadow:none;width:794px;height:1123px;zoom:.88;margin:0 auto;break-inside:avoid;page-break-inside:avoid;break-after:avoid}
 }
 </style>
 </head>
@@ -89,8 +96,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Maru Goth
         <label><input type="radio" name="times" value="2">あさ・よる</label>
       </div>
     </div>
-    <button type="button" class="btn main" id="print">印刷する（A4）</button>
-    <p class="hint">印刷画面で「背景のグラフィック」をオンにすると色がきれいに出ます。</p>
+    <button type="button" class="btn main" id="mkimg">画像で保存（PNG）</button>
+    <button type="button" class="btn" id="print">そのまま印刷する</button>
+    <p class="hint">iPhoneは「画像で保存」して、写真アプリから印刷するのがおすすめです。用紙はA4・「用紙に合わせる」をえらんでください。</p>
   </form>
 
   <div class="stage">
@@ -138,6 +146,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Maru Goth
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mmsg">
+    <p id="mmsg" style="font-weight:700">画像をつくっています…</p>
+    <img id="mimg" alt="できあがった台紙の画像" hidden>
+    <a class="btn main" id="mdl" hidden>ダウンロード</a>
+    <button type="button" class="btn main" id="mshare" hidden>共有・写真に保存</button>
+    <p class="hint">iPhoneは画像を長押しして「"写真"に保存」でも保存できます。</p>
+    <button type="button" class="btn" id="mclose">とじる</button>
   </div>
 </div>
 
@@ -207,6 +226,48 @@ $('f').addEventListener('submit', e => e.preventDefault());
 $('prev').addEventListener('click', () => shift(-1));
 $('next').addEventListener('click', () => shift(1));
 $('print').addEventListener('click', () => window.print());
+// ===== 画像で保存 =====
+let h2cLoading = null, imgUrl = null;
+function loadH2C(){
+  if (window.html2canvas) return Promise.resolve();
+  return h2cLoading ||= new Promise((ok, ng) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    sc.onload = ok; sc.onerror = () => { h2cLoading = null; ng(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+}
+async function makeImage(){
+  const show = (id, on) => { $(id).hidden = !on; };
+  $('modal').hidden = false; $('mmsg').textContent = '画像をつくっています…';
+  show('mimg', false); show('mdl', false); show('mshare', false);
+  try {
+    await loadH2C();
+    if (document.fonts) await document.fonts.ready;
+    const canvas = await html2canvas($('sheet'), {
+      scale: 3, backgroundColor: '#FFFDF7', logging: false,
+      onclone: d => { const sh = d.getElementById('sheet'); sh.style.transform = 'none'; sh.style.position = 'static'; sh.style.boxShadow = 'none'; }
+    });
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const name = `hamigaki-${ys.value}-${String(ms.value).padStart(2, '0')}.png`;
+    if (imgUrl) URL.revokeObjectURL(imgUrl);
+    imgUrl = URL.createObjectURL(blob);
+    $('mimg').src = imgUrl; show('mimg', true);
+    $('mdl').href = imgUrl; $('mdl').download = name; show('mdl', true);
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      show('mshare', true);
+      $('mshare').onclick = () => navigator.share({ files: [file] }).catch(() => {});
+    }
+    $('mmsg').textContent = 'できました！';
+  } catch (e) {
+    $('mmsg').textContent = '画像をつくれませんでした。インターネットにつながっているか確かめてください。';
+  }
+}
+$('mkimg').addEventListener('click', makeImage);
+$('mclose').addEventListener('click', () => { $('modal').hidden = true; });
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') $('modal').hidden = true; });
+
 const ro = new ResizeObserver(fit); ro.observe($('wrap'));
 render();
 }
