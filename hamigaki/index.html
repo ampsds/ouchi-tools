@@ -25,15 +25,17 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
 .btn.main{background:var(--deep);color:#fff;font-size:18px}
 .seg{display:flex;gap:6px}.seg label{flex:1;flex-direction:row;align-items:center;justify-content:center;gap:6px;border:2px solid #CFE7E2;border-radius:12px;min-height:44px;cursor:pointer;font-weight:700}
 .seg input{accent-color:var(--deep)}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid #3A3530;flex:none}
 .hint{font-size:13px;color:#5A524B;margin:0}
 .stage{flex:1 1 420px;max-width:794px}
 .wrap{width:100%;position:relative}
 
 /* 台紙（A4 = 794×1123px） */
 .sheet{width:794px;height:1123px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:14px;background:#FFFDF7;transform-origin:top left;position:absolute;top:0;left:0;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:200px;padding:16px 24px;background:#E6F7F3;border-radius:28px;border:3px solid var(--mint)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:200px;padding:16px 24px;background:var(--hb,#E6F7F3);border-radius:28px;border:3px solid var(--hl,#3FB8A6)}
+.art{width:120px;height:150px;flex:none;display:flex;align-items:center;justify-content:center}
 .ttl{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
-.ttl h2{margin:0;font-size:46px;font-weight:900;line-height:1.15;color:#2C8C7E;letter-spacing:2px;text-align:center;white-space:pre-line}
+.ttl h2{margin:0;font-size:46px;font-weight:900;line-height:1.15;color:var(--ht,#23766A);letter-spacing:2px;text-align:center;white-space:pre-line}
 .pill{display:flex;align-items:center;gap:8px;background:var(--sun);border-radius:999px;padding:6px 22px;font-size:24px;font-weight:900}
 .pill b{font-size:34px}
 .namebar{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:20px;font-weight:700}
@@ -53,6 +55,7 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
 .two .spot{width:38px;height:38px}
 .reward{display:flex;align-items:center;gap:16px;height:72px;padding:0 22px;background:#FFF4D1;border:3px solid var(--sun);border-radius:22px}
 .reward span{font-size:20px;font-weight:900;white-space:nowrap}
+.reward[hidden]{display:none}
 .reward .box{flex:1;height:44px;background:#fff;border-radius:12px;border:2px dashed #E0B530;display:flex;align-items:center;padding:0 14px;font-size:20px;font-weight:900;overflow:hidden;white-space:nowrap}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -87,8 +90,25 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
       <button type="button" class="btn" id="next">次の月 →</button>
     </div>
     <label>なまえ（空欄なら手書き用の線）<input id="name" maxlength="12" placeholder="例：はるくん"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px;min-height:44px;cursor:pointer"><input type="checkbox" id="showGift" checked style="width:22px;height:22px;accent-color:#23766A">ごほうびの枠をのせる</label>
     <label>ごほうび（空欄なら手書き用）<input id="gift" maxlength="20" placeholder="例：こうえんに いく"></label>
     <label>タイトル<input id="title" maxlength="20" value="はみがき できたかな？"></label>
+    <div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">わくの色</div>
+      <div class="seg">
+        <label><input type="radio" name="color" value="mint" checked><span class="sw" style="background:#3FB8A6"></span>ミント</label>
+        <label><input type="radio" name="color" value="pink"><span class="sw" style="background:#FF8FA3"></span>ピンク</label>
+        <label><input type="radio" name="color" value="blue"><span class="sw" style="background:#6AA8E8"></span>そら</label>
+      </div>
+    </div>
+    <div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">イラスト</div>
+      <div class="seg">
+        <label><input type="radio" name="art" value="tooth" checked>は</label>
+        <label><input type="radio" name="art" value="animal">どうぶつ</label>
+        <label><input type="radio" name="art" value="sky">おそら</label>
+      </div>
+    </div>
     <div>
       <div style="font-weight:700;font-size:14px;margin-bottom:4px">1日のシール</div>
       <div class="seg">
@@ -104,34 +124,13 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
   <div class="stage">
     <div class="wrap" id="wrap">
       <div class="sheet" id="sheet">
-        <div class="head">
-          <svg width="118" height="150" viewBox="0 0 120 150" role="img" aria-label="にこにこの歯">
-            <path d="M20 40 C20 18 45 16 60 26 C75 16 100 18 100 40 C100 65 95 80 92 105 C90 128 80 132 75 115 C72 102 68 95 60 95 C52 95 48 102 45 115 C40 132 30 128 28 105 C25 80 20 65 20 40 Z" fill="#fff" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="46" cy="58" r="5.5" fill="#4A3F38"/><circle cx="74" cy="58" r="5.5" fill="#4A3F38"/>
-            <circle cx="48" cy="56" r="1.8" fill="#fff"/><circle cx="76" cy="56" r="1.8" fill="#fff"/>
-            <ellipse cx="35" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/><ellipse cx="85" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/>
-            <path d="M48 72 Q60 86 72 72" fill="none" stroke="#4A3F38" stroke-width="4" stroke-linecap="round"/>
-            <path d="M104 8 L108 18 L118 22 L108 26 L104 36 L100 26 L90 22 L100 18 Z" fill="#FFC93C"/>
-            <path d="M12 10 L14.5 16 L20 18 L14.5 20 L12 26 L9.5 20 L4 18 L9.5 16 Z" fill="#FFC93C"/>
-          </svg>
+        <div class="head" id="head">
+          <div class="art" id="artL"></div>
           <div class="ttl">
             <h2 id="tOut"></h2>
             <div class="pill"><span id="yOut"></span><span>ねん</span><b id="mOut"></b><span>がつ</span></div>
           </div>
-          <svg width="110" height="150" viewBox="0 0 110 150" role="img" aria-label="はブラシくんと あわ">
-            <circle cx="88" cy="24" r="14" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
-            <circle cx="96" cy="56" r="8" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
-            <circle cx="74" cy="48" r="5" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="2.5"/>
-            <circle cx="84" cy="20" r="3" fill="#fff"/>
-            <rect x="10" y="8" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
-            <rect x="10" y="18" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
-            <rect x="10" y="28" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
-            <rect x="10" y="38" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
-            <path d="M38 10 Q38 4 44 4 L46 4 Q52 4 52 10 L52 52 Q52 58 54 62 L56 66 Q60 70 60 78 L60 130 Q60 144 46 144 L44 144 Q30 144 30 130 L30 78 Q30 70 34 66 L36 62 Q38 58 38 52 Z" fill="#FF8FA3" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="39" cy="96" r="4" fill="#4A3F38"/><circle cx="51" cy="96" r="4" fill="#4A3F38"/>
-            <path d="M38 106 Q45 114 52 106" fill="none" stroke="#4A3F38" stroke-width="3.5" stroke-linecap="round"/>
-            <ellipse cx="34" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/><ellipse cx="56" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/>
-          </svg>
+          <div class="art" id="artR"></div>
         </div>
         <div class="namebar">
           <div class="nm"><span>なまえ</span><span class="line" id="nOut"></span></div>
@@ -139,7 +138,7 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
         </div>
         <div class="dows"><div class="sun">にち</div><div>げつ</div><div>か</div><div>すい</div><div>もく</div><div>きん</div><div class="sat">ど</div></div>
         <div class="grid" id="grid"></div>
-        <div class="reward">
+        <div class="reward" id="reward">
           <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L25 14 L37 15 L28 23 L31 35 L20 29 L9 35 L12 23 L3 15 L15 14 Z" fill="#FFC93C" stroke="#4A3F38" stroke-width="2.5" stroke-linejoin="round"/></svg>
           <span>ぜんぶ うまったら ごほうび！</span>
           <div class="box" id="gOut"></div>
@@ -162,6 +161,29 @@ h1,h2,.btn,.pill,.cell .d,.dows div,.reward span,.reward .box,.namebar,.seg labe
 
 <script>
 {
+
+const ART = {
+  tooth: {
+    label: 'はとブラシ',
+    L: `<svg width="120" height="150" viewBox="0 0 120 150" role="img" aria-label="にこにこの歯"><path d="M20 40 C20 18 45 16 60 26 C75 16 100 18 100 40 C100 65 95 80 92 105 C90 128 80 132 75 115 C72 102 68 95 60 95 C52 95 48 102 45 115 C40 132 30 128 28 105 C25 80 20 65 20 40 Z" fill="#fff" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="58" r="5.5" fill="#4A3F38"/><circle cx="74" cy="58" r="5.5" fill="#4A3F38"/><circle cx="48" cy="56" r="1.8" fill="#fff"/><circle cx="76" cy="56" r="1.8" fill="#fff"/><ellipse cx="35" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/><ellipse cx="85" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/><path d="M48 72 Q60 86 72 72" fill="none" stroke="#4A3F38" stroke-width="4" stroke-linecap="round"/><path d="M104 8 L108 18 L118 22 L108 26 L104 36 L100 26 L90 22 L100 18 Z" fill="#FFC93C"/><path d="M12 10 L14.5 16 L20 18 L14.5 20 L12 26 L9.5 20 L4 18 L9.5 16 Z" fill="#FFC93C"/></svg>`,
+    R: `<svg width="120" height="150" viewBox="0 0 110 150" role="img" aria-label="はブラシくんと あわ"><circle cx="88" cy="24" r="14" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/><circle cx="96" cy="56" r="8" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/><circle cx="74" cy="48" r="5" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="2.5"/><circle cx="84" cy="20" r="3" fill="#fff"/><rect x="10" y="8" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/><rect x="10" y="18" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/><rect x="10" y="28" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/><rect x="10" y="38" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/><path d="M38 10 Q38 4 44 4 L46 4 Q52 4 52 10 L52 52 Q52 58 54 62 L56 66 Q60 70 60 78 L60 130 Q60 144 46 144 L44 144 Q30 144 30 130 L30 78 Q30 70 34 66 L36 62 Q38 58 38 52 Z" fill="#FF8FA3" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/><circle cx="39" cy="96" r="4" fill="#4A3F38"/><circle cx="51" cy="96" r="4" fill="#4A3F38"/><path d="M38 106 Q45 114 52 106" fill="none" stroke="#4A3F38" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="34" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/><ellipse cx="56" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/></svg>`
+  },
+  animal: {
+    label: 'どうぶつ',
+    L: `<svg width="120" height="150" viewBox="0 0 120 150" role="img" aria-label="うさぎ"><ellipse cx="44" cy="40" rx="12" ry="32" fill="#fff" stroke="#4A3F38" stroke-width="4"/><ellipse cx="76" cy="40" rx="12" ry="32" fill="#fff" stroke="#4A3F38" stroke-width="4"/><ellipse cx="44" cy="42" rx="5" ry="20" fill="#FFB3C1"/><ellipse cx="76" cy="42" rx="5" ry="20" fill="#FFB3C1"/><circle cx="60" cy="100" r="40" fill="#fff" stroke="#4A3F38" stroke-width="4"/><circle cx="46" cy="94" r="5" fill="#4A3F38"/><circle cx="74" cy="94" r="5" fill="#4A3F38"/><circle cx="47.5" cy="92.5" r="1.6" fill="#fff"/><circle cx="75.5" cy="92.5" r="1.6" fill="#fff"/><ellipse cx="36" cy="108" rx="7" ry="4.5" fill="#FFB3C1"/><ellipse cx="84" cy="108" rx="7" ry="4.5" fill="#FFB3C1"/><path d="M56 104 L60 108 L64 104" fill="#FF8FA3" stroke="#4A3F38" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 108 Q54 116 50 112 M60 108 Q66 116 70 112" fill="none" stroke="#4A3F38" stroke-width="3" stroke-linecap="round"/><path d="M100 12 L104 22 L114 26 L104 30 L100 40 L96 30 L86 26 L96 22 Z" fill="#FFC93C"/></svg>`,
+    R: `<svg width="120" height="150" viewBox="0 0 120 150" role="img" aria-label="はブラシを もった くま"><circle cx="28" cy="62" r="16" fill="#C98B5A" stroke="#4A3F38" stroke-width="4"/><circle cx="92" cy="62" r="16" fill="#C98B5A" stroke="#4A3F38" stroke-width="4"/><circle cx="28" cy="62" r="7" fill="#F2C9A5"/><circle cx="92" cy="62" r="7" fill="#F2C9A5"/><circle cx="60" cy="98" r="42" fill="#C98B5A" stroke="#4A3F38" stroke-width="4"/><ellipse cx="60" cy="114" rx="19" ry="14" fill="#F6E0C8"/><ellipse cx="60" cy="106" rx="6" ry="4.5" fill="#4A3F38"/><path d="M53 118 Q60 124 67 118" fill="none" stroke="#4A3F38" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="92" r="5" fill="#4A3F38"/><circle cx="75" cy="92" r="5" fill="#4A3F38"/><circle cx="46.5" cy="90.5" r="1.6" fill="#fff"/><circle cx="76.5" cy="90.5" r="1.6" fill="#fff"/><ellipse cx="34" cy="110" rx="6" ry="4" fill="#FF9F9F" opacity=".8"/><ellipse cx="86" cy="110" rx="6" ry="4" fill="#FF9F9F" opacity=".8"/><g transform="translate(96 4) rotate(20)"><rect x="0" y="0" width="10" height="5" rx="2.5" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2"/><rect x="0" y="6" width="10" height="5" rx="2.5" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2"/><rect x="0" y="12" width="10" height="5" rx="2.5" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2"/><rect x="10" y="-1" width="9" height="46" rx="4.5" fill="#FF8FA3" stroke="#4A3F38" stroke-width="2.5"/></g></svg>`
+  },
+  sky: {
+    label: 'おそら',
+    L: `<svg width="120" height="150" viewBox="0 0 120 150" role="img" aria-label="にこにこの たいよう"><g stroke="#F2A900" stroke-width="6" stroke-linecap="round"><path d="M60 14 V30"/><path d="M60 120 V136"/><path d="M0 75 H16" transform="translate(0 0)"/><path d="M104 75 H120"/><path d="M17 32 L28 43"/><path d="M92 107 L103 118"/><path d="M103 32 L92 43"/><path d="M28 107 L17 118"/></g><circle cx="60" cy="75" r="36" fill="#FFC93C" stroke="#4A3F38" stroke-width="4"/><circle cx="48" cy="70" r="5" fill="#4A3F38"/><circle cx="72" cy="70" r="5" fill="#4A3F38"/><ellipse cx="39" cy="84" rx="6" ry="4" fill="#FF9F7A"/><ellipse cx="81" cy="84" rx="6" ry="4" fill="#FF9F7A"/><path d="M48 86 Q60 98 72 86" fill="none" stroke="#4A3F38" stroke-width="4" stroke-linecap="round"/></svg>`,
+    R: `<svg width="120" height="150" viewBox="0 0 120 150" role="img" aria-label="にじと くも"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M14 92 A46 46 0 0 1 106 92" stroke="#FF8FA3"/><path d="M24 92 A36 36 0 0 1 96 92" stroke="#FFC93C"/><path d="M34 92 A26 26 0 0 1 86 92" stroke="#8FE3D6"/><path d="M44 92 A16 16 0 0 1 76 92" stroke="#7CC8F0"/></g><path d="M18 128 Q6 128 8 114 Q10 102 24 104 Q28 88 46 92 Q58 80 72 94 Q88 88 94 104 Q112 102 112 116 Q112 130 98 128 Z" fill="#fff" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="112" r="4" fill="#4A3F38"/><circle cx="70" cy="112" r="4" fill="#4A3F38"/><path d="M53 120 Q60 126 67 120" fill="none" stroke="#4A3F38" stroke-width="3" stroke-linecap="round"/><ellipse cx="42" cy="120" rx="5" ry="3" fill="#FFB3C1"/><ellipse cx="78" cy="120" rx="5" ry="3" fill="#FFB3C1"/></svg>`
+  }
+};
+const COLORS = {
+  mint: { label: 'ミント', bg: '#E6F7F3', line: '#3FB8A6', text: '#23766A' },
+  pink: { label: 'ピンク', bg: '#FFEEF2', line: '#FF8FA3', text: '#B23A5E' },
+  blue: { label: 'そらいろ', bg: '#E8F2FD', line: '#6AA8E8', text: '#2B62A3' }
+};
 const $ = id => document.getElementById(id);
 const ys = $('y'), ms = $('m');
 const now = new Date();
@@ -176,6 +198,8 @@ const store = {
   set(k,v){ try { localStorage.setItem('hamigaki-' + k, v); } catch(e){} }
 };
 for (const k of ['name','gift','title']) { const v = store.get(k); if (v !== null) $(k).value = v; }
+const sg = store.get('showGift'); if (sg !== null) $('showGift').checked = sg === '1';
+for (const k of ['color','art']) { const v = store.get(k); const el = v && document.querySelector(`input[name=${k}][value="${v}"]`); if (el) el.checked = true; }
 const t = store.get('times'); if (t) document.querySelector(`input[name=times][value="${t}"]`).checked = true;
 
 function render(){
@@ -202,6 +226,17 @@ function render(){
   $('tOut').textContent = title.replace(/\s+/, '\n');
   $('nOut').textContent = $('name').value;
   $('gOut').textContent = $('gift').value;
+  const col = COLORS[document.querySelector('input[name=color]:checked').value] || COLORS.mint;
+  const artKey = document.querySelector('input[name=art]:checked').value;
+  const art = ART[artKey] || ART.tooth;
+  const hd = $('head');
+  hd.style.setProperty('--hb', col.bg); hd.style.setProperty('--hl', col.line); hd.style.setProperty('--ht', col.text);
+  if ($('artL').dataset.k !== artKey) { $('artL').innerHTML = art.L; $('artR').innerHTML = art.R; $('artL').dataset.k = artKey; }
+  store.set('color', document.querySelector('input[name=color]:checked').value); store.set('art', artKey);
+  const showGift = $('showGift').checked;
+  $('reward').hidden = !showGift;
+  $('gift').disabled = !showGift;
+  store.set('showGift', showGift ? '1' : '0');
   for (const k of ['name','gift','title']) store.set(k, $(k).value);
   store.set('times', times);
   fit();
