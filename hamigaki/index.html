@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はみがきシール台紙メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#3FB8A6;--deep:#23766A;--sun:#FFC93C;--ink:#3A3530;--bg:#EEF6F4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Zen Maru Gothic',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 操作パネル */
+.app{display:flex;flex-wrap:wrap;gap:24px;padding:20px;align-items:flex-start;justify-content:center}
+.panel{flex:1 1 280px;max-width:340px;background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.panel h1{margin:0;font-size:21px;color:var(--deep);line-height:1.2}
+.panel label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.panel input,.panel select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid #CFE7E2;border-radius:12px;background:#fff;color:var(--ink)}
+.panel input:focus,.panel select:focus,.panel button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-radius:12px;cursor:pointer;padding:10px 14px;background:#E6F7F3;color:var(--deep)}
+.btn.main{background:var(--deep);color:#fff;font-size:18px}
+.seg{display:flex;gap:6px}.seg label{flex:1;flex-direction:row;align-items:center;justify-content:center;gap:6px;border:2px solid #CFE7E2;border-radius:12px;min-height:44px;cursor:pointer;font-weight:700}
+.seg input{accent-color:var(--deep)}
+.hint{font-size:13px;color:#5A524B;margin:0}
+.stage{flex:1 1 420px;max-width:794px}
+.wrap{width:100%;position:relative}
+
+/* 台紙（A4 = 794×1123px） */
+.sheet{width:794px;height:1123px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:14px;background:#FFFDF7;transform-origin:top left;position:absolute;top:0;left:0;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:200px;padding:16px 24px;background:#E6F7F3;border-radius:28px;border:3px solid var(--mint)}
+.ttl{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ttl h2{margin:0;font-size:46px;font-weight:900;line-height:1.15;color:#2C8C7E;letter-spacing:2px;text-align:center;white-space:pre-line}
+.pill{display:flex;align-items:center;gap:8px;background:var(--sun);border-radius:999px;padding:6px 22px;font-size:24px;font-weight:900}
+.pill b{font-size:34px}
+.namebar{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:20px;font-weight:700}
+.namebar .nm{display:flex;align-items:flex-end;gap:10px}
+.namebar .line{display:inline-block;min-width:260px;border-bottom:3px dotted var(--mint);min-height:30px;font-size:24px;font-weight:900;padding:0 8px}
+.namebar small{font-size:17px;color:#5A524B}
+.dows,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dows div{text-align:center;font-size:18px;font-weight:900;color:#fff;background:var(--deep);border-radius:12px;padding:5px 0}
+.dows .sun{background:#C94848}.dows .sat{background:#2F6FB5}
+.grid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.cell{position:relative;background:#fff;border:2.5px solid #A9DFD6;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;padding-top:12px}
+.cell.blank{background:#F3F0EA;border:0}
+.cell .d{position:absolute;top:5px;left:9px;font-size:20px;font-weight:900}
+.cell .d.sun{color:#D94F4F}.cell .d.sat{color:#3A7CC4}
+.spot{width:62px;height:62px;border-radius:50%;border:2.5px dashed #D2CBC3}
+.two{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:700;color:#8A8178}
+.two .spot{width:38px;height:38px}
+.reward{display:flex;align-items:center;gap:16px;height:72px;padding:0 22px;background:#FFF4D1;border:3px solid var(--sun);border-radius:22px}
+.reward span{font-size:20px;font-weight:900;white-space:nowrap}
+.reward .box{flex:1;height:44px;background:#fff;border-radius:12px;border:2px dashed #E0B530;display:flex;align-items:center;padding:0 14px;font-size:20px;font-weight:900;overflow:hidden;white-space:nowrap}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .panel{display:none}
+  .app{padding:0;display:block}
+  .stage{max-width:none}
+  .wrap{height:auto!important}
+  .sheet{position:static;transform:none!important;box-shadow:none;width:210mm;height:297mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <form class="panel" id="f">
+    <a href="../" style="font-weight:700;color:#23766A;text-decoration:none;font-size:14px">← ツールいちらんへ</a>
+    <h1>はみがきシール台紙メーカー</h1>
+    <p class="hint">年と月をえらぶと、その月の台紙が自動でできます。</p>
+    <div class="row">
+      <label>年<select id="y"></select></label>
+      <label>月<select id="m"></select></label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="prev">← 前の月</button>
+      <button type="button" class="btn" id="next">次の月 →</button>
+    </div>
+    <label>なまえ（空欄なら手書き用の線）<input id="name" maxlength="12" placeholder="例：はるくん"></label>
+    <label>ごほうび（空欄なら手書き用）<input id="gift" maxlength="20" placeholder="例：こうえんに いく"></label>
+    <label>タイトル<input id="title" maxlength="20" value="はみがき できたかな？"></label>
+    <div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">1日のシール</div>
+      <div class="seg">
+        <label><input type="radio" name="times" value="1" checked>1かい</label>
+        <label><input type="radio" name="times" value="2">あさ・よる</label>
+      </div>
+    </div>
+    <button type="button" class="btn main" id="print">印刷する（A4）</button>
+    <p class="hint">印刷画面で「背景のグラフィック」をオンにすると色がきれいに出ます。</p>
+  </form>
+
+  <div class="stage">
+    <div class="wrap" id="wrap">
+      <div class="sheet" id="sheet">
+        <div class="head">
+          <svg width="118" height="150" viewBox="0 0 120 150" role="img" aria-label="にこにこの歯">
+            <path d="M20 40 C20 18 45 16 60 26 C75 16 100 18 100 40 C100 65 95 80 92 105 C90 128 80 132 75 115 C72 102 68 95 60 95 C52 95 48 102 45 115 C40 132 30 128 28 105 C25 80 20 65 20 40 Z" fill="#fff" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="46" cy="58" r="5.5" fill="#4A3F38"/><circle cx="74" cy="58" r="5.5" fill="#4A3F38"/>
+            <circle cx="48" cy="56" r="1.8" fill="#fff"/><circle cx="76" cy="56" r="1.8" fill="#fff"/>
+            <ellipse cx="35" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/><ellipse cx="85" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/>
+            <path d="M48 72 Q60 86 72 72" fill="none" stroke="#4A3F38" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 8 L108 18 L118 22 L108 26 L104 36 L100 26 L90 22 L100 18 Z" fill="#FFC93C"/>
+            <path d="M12 10 L14.5 16 L20 18 L14.5 20 L12 26 L9.5 20 L4 18 L9.5 16 Z" fill="#FFC93C"/>
+          </svg>
+          <div class="ttl">
+            <h2 id="tOut"></h2>
+            <div class="pill"><span id="yOut"></span><span>ねん</span><b id="mOut"></b><span>がつ</span></div>
+          </div>
+          <svg width="110" height="150" viewBox="0 0 110 150" role="img" aria-label="はブラシくんと あわ">
+            <circle cx="88" cy="24" r="14" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
+            <circle cx="96" cy="56" r="8" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
+            <circle cx="74" cy="48" r="5" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="2.5"/>
+            <circle cx="84" cy="20" r="3" fill="#fff"/>
+            <rect x="10" y="8" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+            <rect x="10" y="18" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+            <rect x="10" y="28" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+            <rect x="10" y="38" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+            <path d="M38 10 Q38 4 44 4 L46 4 Q52 4 52 10 L52 52 Q52 58 54 62 L56 66 Q60 70 60 78 L60 130 Q60 144 46 144 L44 144 Q30 144 30 130 L30 78 Q30 70 34 66 L36 62 Q38 58 38 52 Z" fill="#FF8FA3" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="39" cy="96" r="4" fill="#4A3F38"/><circle cx="51" cy="96" r="4" fill="#4A3F38"/>
+            <path d="M38 106 Q45 114 52 106" fill="none" stroke="#4A3F38" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="34" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/><ellipse cx="56" cy="105" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="namebar">
+          <div class="nm"><span>なまえ</span><span class="line" id="nOut"></span></div>
+          <small>はみがき できたら シールを はろうね</small>
+        </div>
+        <div class="dows"><div class="sun">にち</div><div>げつ</div><div>か</div><div>すい</div><div>もく</div><div>きん</div><div class="sat">ど</div></div>
+        <div class="grid" id="grid"></div>
+        <div class="reward">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L25 14 L37 15 L28 23 L31 35 L20 29 L9 35 L12 23 L3 15 L15 14 Z" fill="#FFC93C" stroke="#4A3F38" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span>ぜんぶ うまったら ごほうび！</span>
+          <div class="box" id="gOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ys = $('y'), ms = $('m');
+const now = new Date();
+for (let y = now.getFullYear() - 1; y <= now.getFullYear() + 5; y++) ys.add(new Option(y + '年', y));
+for (let m = 1; m <= 12; m++) ms.add(new Option(m + '月', m));
+// 月の後半なら次の月を最初に表示
+let start = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 15 ? 1 : 0), 1);
+ys.value = start.getFullYear(); ms.value = start.getMonth() + 1;
+
+const store = {
+  get(k){ try { return localStorage.getItem('hamigaki-' + k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem('hamigaki-' + k, v); } catch(e){} }
+};
+for (const k of ['name','gift','title']) { const v = store.get(k); if (v !== null) $(k).value = v; }
+const t = store.get('times'); if (t) document.querySelector(`input[name=times][value="${t}"]`).checked = true;
+
+function render(){
+  const y = +ys.value, m = +ms.value;
+  const times = document.querySelector('input[name=times]:checked').value;
+  const first = new Date(y, m - 1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  const spot = times === '2'
+    ? '<div class="two"><div class="spot"></div>あさ</div><div class="two"><div class="spot"></div>よる</div>'
+    : '<div class="spot"></div>';
+  let html = '<div class="cell blank"></div>'.repeat(first);
+  for (let d = 1; d <= days; d++) {
+    const w = (first + d - 1) % 7;
+    const c = w === 0 ? ' sun' : w === 6 ? ' sat' : '';
+    html += `<div class="cell"><span class="d${c}">${d}</span>${spot}</div>`;
+  }
+  const total = Math.ceil((first + days) / 7) * 7;
+  html += '<div class="cell blank"></div>'.repeat(total - first - days);
+  $('grid').innerHTML = html;
+  $('yOut').textContent = y;
+  $('mOut').textContent = m;
+  // タイトルは「？」の前あたりで2行に
+  const title = $('title').value.trim() || 'はみがき できたかな？';
+  $('tOut').textContent = title.replace(/\s+/, '\n');
+  $('nOut').textContent = $('name').value;
+  $('gOut').textContent = $('gift').value;
+  for (const k of ['name','gift','title']) store.set(k, $(k).value);
+  store.set('times', times);
+  fit();
+}
+
+function shift(n){
+  const d = new Date(+ys.value, +ms.value - 1 + n, 1);
+  if (![...ys.options].some(o => +o.value === d.getFullYear())) ys.add(new Option(d.getFullYear() + '年', d.getFullYear()));
+  ys.value = d.getFullYear(); ms.value = d.getMonth() + 1;
+  render();
+}
+
+function fit(){
+  const w = $('wrap').clientWidth, s = Math.min(1, w / 794);
+  $('sheet').style.transform = `scale(${s})`;
+  $('wrap').style.height = (1123 * s) + 'px';
+}
+
+$('f').addEventListener('input', render);
+$('f').addEventListener('change', render);
+$('f').addEventListener('submit', e => e.preventDefault());
+$('prev').addEventListener('click', () => shift(-1));
+$('next').addEventListener('click', () => shift(1));
+$('print').addEventListener('click', () => window.print());
+const ro = new ResizeObserver(fit); ro.observe($('wrap'));
+render();
+}
+</script>
+</body>
+</html>

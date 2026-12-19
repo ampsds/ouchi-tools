@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おうちツールばこ</title>
+<meta name="description" content="子育てや家のことに使える、ブラウザだけで動く小さなツール集。はみがきシール台紙などを無料で作って印刷できます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mint:#3FB8A6;--deep:#23766A;--sun:#FFC93C;--pink:#FF8FA3;--ink:#3A3530;--sub:#5A524B;--bg:#FFFDF7;--band:#E6F7F3;--line:#A9DFD6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 'Kiwi Maru',serif;overflow-x:clip}
+a{color:var(--deep)}
+h1,h2,h3,.logo,.btn,.chip,.steps b,.steps li::before,.faq summary,.new,.kicker,.cat,.feature .tag,.feat li,footer b{font-family:'Yusei Magic','Kiwi Maru',sans-serif;font-weight:400!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.in{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding:56px 0}
+.sec h2{margin:0 0 6px;font-size:30px;line-height:1.2;color:var(--deep)}
+.sec .lead{margin:0 0 24px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:999px;font-weight:900;text-decoration:none;background:var(--deep);color:#fff;border:0;font:inherit;font-weight:900;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,253,247,.95);border-bottom:3px solid var(--mint);backdrop-filter:blur(6px)}
+.bar .in{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:var(--deep);text-decoration:none}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end}
+.bar nav a{white-space:nowrap;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;color:var(--ink)}
+.bar nav a:hover{background:var(--band)}
+@media(max-width:640px){.bar .in{padding-top:8px;padding-bottom:4px;gap:0}.bar nav{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;gap:0}.bar nav a{padding:8px 10px;font-size:14px}}
+</style>
+<header class="bar">
+  <div class="in">
+    <a class="logo" href="./">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 16 L36 16 L33 36 L7 36 Z" fill="#23766A" stroke="#3A3530" stroke-width="2.5" stroke-linejoin="round"/><rect x="2" y="12" width="36" height="7" rx="3" fill="#3FB8A6" stroke="#3A3530" stroke-width="2.5"/><rect x="16" y="23" width="8" height="5" rx="2" fill="#FFC93C"/></svg>
+      おうちツールばこ
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#new">あたらしい</a>
+      <a href="#list">ツールいちらん</a>
+      <a href="#howto">つかいかた</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--band);border-bottom:4px solid var(--mint)}
+.hero .in{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-top:48px;padding-bottom:48px}
+.hero .txt{flex:1 1 380px}
+.hero .kicker{margin:0 0 8px;font-weight:900;color:#B07D00}
+.hero h1{margin:0 0 14px;font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:900;color:var(--deep)}
+.hero p{margin:0 0 22px;font-size:17px;max-width:34em}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.feat li{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.hero .pic{flex:1 1 280px;display:flex;justify-content:center}
+.hero .pic svg{width:100%;max-width:340px;height:auto}
+</style>
+<section class="hero">
+  <div class="in">
+    <div class="txt">
+      <p class="kicker">子育てと家のための ちいさな道具</p>
+      <h1>ちょっとした道具、<br>ぜんぶここに。</h1>
+      <p>はみがきのシール台紙のような、家で「あったらいいな」を形にしたツールを集めています。ブラウザで開くだけで使えて、そのまま印刷できます。</p>
+      <a class="btn" href="#list">ツールをみる</a>
+      <ul class="feat"><li>むりょう</li><li>とうろく不要</li><li>スマホ・PC対応</li><li>A4で印刷</li></ul>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 340 240" role="img" aria-label="道具箱から、歯とはブラシのキャラクターが顔を出しているイラスト">
+        <circle cx="300" cy="40" r="16" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
+        <circle cx="318" cy="78" r="9" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
+        <circle cx="40" cy="60" r="10" fill="#E3F4FD" stroke="#7CC8F0" stroke-width="3"/>
+        <path d="M60 18 L64 28 L74 32 L64 36 L60 46 L56 36 L46 32 L56 28 Z" fill="#FFC93C"/>
+        <path d="M270 100 L273 107 L280 110 L273 113 L270 120 L267 113 L260 110 L267 107 Z" fill="#FFC93C"/>
+        <g transform="translate(92 22)">
+          <path d="M20 40 C20 18 45 16 60 26 C75 16 100 18 100 40 C100 65 95 80 92 105 C90 128 80 132 75 115 C72 102 68 95 60 95 C52 95 48 102 45 115 C40 132 30 128 28 105 C25 80 20 65 20 40 Z" fill="#fff" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="46" cy="58" r="5.5" fill="#4A3F38"/><circle cx="74" cy="58" r="5.5" fill="#4A3F38"/>
+          <ellipse cx="35" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/><ellipse cx="85" cy="72" rx="7" ry="4.5" fill="#FFB3C1"/>
+          <path d="M48 72 Q60 86 72 72" fill="none" stroke="#4A3F38" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(206 18) rotate(12)">
+          <rect x="10" y="8" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+          <rect x="10" y="18" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+          <rect x="10" y="28" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+          <rect x="10" y="38" width="24" height="8" rx="4" fill="#8FE3D6" stroke="#4A3F38" stroke-width="2.5"/>
+          <path d="M38 10 Q38 4 44 4 L46 4 Q52 4 52 10 L52 52 Q52 58 54 62 L56 66 Q60 70 60 78 L60 130 Q60 144 46 144 L44 144 Q30 144 30 130 L30 78 Q30 70 34 66 L36 62 Q38 58 38 52 Z" fill="#FF8FA3" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="39" cy="96" r="4" fill="#4A3F38"/><circle cx="51" cy="96" r="4" fill="#4A3F38"/>
+          <path d="M38 106 Q45 114 52 106" fill="none" stroke="#4A3F38" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <path d="M40 150 L300 150 L286 232 L54 232 Z" fill="#23766A" stroke="#4A3F38" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="30" y="138" width="280" height="24" rx="8" fill="#3FB8A6" stroke="#4A3F38" stroke-width="4"/>
+        <rect x="146" y="178" width="48" height="22" rx="6" fill="#FFC93C" stroke="#4A3F38" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.feature{display:flex;flex-wrap:wrap;background:#fff;border:3px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:16px}
+.feature .th{flex:1 1 280px;min-height:200px;background:var(--band);display:flex;align-items:center;justify-content:center;position:relative}
+.feature .tx{flex:999 1 320px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.feature h3{margin:0;font-size:24px;line-height:1.3}
+.feature .tag{margin:0;font-weight:900;color:var(--deep)}
+.feature p{margin:0;color:var(--sub)}
+.feature .btn{align-self:flex-start;margin-top:8px}
+.new{position:absolute;top:12px;left:12px;background:var(--pink);color:#3A3530;font-weight:900;font-size:13px;border-radius:999px;padding:2px 12px;border:2px solid #3A3530}
+.mini{display:grid;grid-template-columns:repeat(7,14px);gap:4px}
+.mini i{width:14px;height:14px;border-radius:4px;background:#fff;border:2px solid var(--line)}
+.mini i.on{background:var(--sun);border-color:#E0B530}
+</style>
+<section class="sec" id="new">
+  <div class="in">
+    <h2>あたらしいツール</h2>
+    <p class="lead">さいきん追加したツールです。</p>
+    <div id="newList"></div>
+  </div>
+</section>
+
+<style>
+#list{background:var(--band)}
+.tools-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.chip{white-space:nowrap;font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip small{font-size:13px;opacity:.8;margin-left:4px}
+.search{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;background:#fff;flex:1 1 220px;max-width:320px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px}
+.row .th{flex:0 0 120px;height:90px;background:var(--band);border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;transform:scale(1)}
+.row .th .mini{transform:scale(.75)}
+.row .tx{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.row .cat{font-size:13px;font-weight:900;color:var(--deep)}
+.row h3{margin:0;font-size:20px;line-height:1.3}
+.row p{margin:0;color:var(--sub);font-size:15px}
+.row ul{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.row li{font-size:13px;background:#FFF4D1;border-radius:8px;padding:1px 10px}
+.row .new{top:6px;left:6px;font-size:11px;padding:0 8px}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--sub)}
+</style>
+<section class="sec" id="list">
+  <div class="in">
+    <h2>ツールいちらん</h2>
+    <p class="lead">カテゴリをえらぶか、ことばでさがせます。</p>
+    <div class="tools-head">
+      <div class="chips" id="chips" role="group" aria-label="カテゴリ"></div>
+      <input class="search" id="q" type="search" placeholder="さがす（例：シール）" aria-label="ツールをさがす">
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border:3px solid var(--line);border-radius:20px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--sun);font-weight:900;font-size:20px;align-items:center;justify-content:center;margin-bottom:10px;border:2px solid #3A3530}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--sub);font-size:15px}
+</style>
+<section class="sec" id="howto">
+  <div class="in">
+    <h2>つかいかた</h2>
+    <p class="lead">アプリのインストールも、会員登録もいりません。</p>
+    <ol class="steps">
+      <li><b>ツールをえらぶ</b><span>いちらんから使いたいツールの「つかう」をおします。</span></li>
+      <li><b>じぶん用にする</b><span>名前や月など、画面の左の欄を入れると、すぐに見た目に反映されます。</span></li>
+      <li><b>印刷する</b><span>「印刷する」ボタンでA4に印刷できます。家のプリンターでもコンビニのネットプリントでも使えます。</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#faq{background:var(--band)}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:900;padding:12px 0;min-height:44px}
+.faq details p{margin:0 0 14px;color:var(--sub)}
+</style>
+<section class="sec" id="faq">
+  <div class="in">
+    <h2>よくある質問</h2>
+    <p class="lead">こまったときは ここを見てください。</p>
+    <div class="faq">
+      <details><summary>お金はかかりますか？</summary><p>かかりません。どのツールも無料で使えて、印刷したものは家庭や保育園などで自由に使えます。</p></details>
+      <details><summary>入力した名前はどこかに送られますか？</summary><p>送られません。ツールはブラウザの中だけで動き、入力内容はつかっている端末に保存されるだけです。</p></details>
+      <details><summary>色がうすく印刷されます。</summary><p>印刷画面の「詳細設定」で「背景のグラフィック」をオンにしてください。</p></details>
+      <details><summary>スマホから印刷できますか？</summary><p>できます。共有メニューの「プリント」から、対応するプリンターやPDF保存をえらんでください。</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#E6F7F3;padding:32px 0;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer b{font-size:18px;color:#fff}
+footer a{color:#fff}
+footer p{margin:0}
+</style>
+<footer>
+  <div class="in">
+    <b>おうちツールばこ</b>
+    <p>© <span id="yr">2026</span> おうちツールばこ</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== ツールを足すときは、ここに1つ追加するだけ =====
+  id:    フォルダ名（例：hamigaki → hamigaki/index.html）
+  date:  公開日（YYYY-MM-DD）。30日以内なら NEW がつく
+  cat:   下の CATS のどれか
+  thumb: サムネイル（HTML か、'img:hamigaki/thumb.png' のように画像）
+*/
+const CATS = { print: 'いんさつ', life: 'せいかつ', play: 'あそび', learn: 'まなび' };
+const TOOLS = [
+  {
+    id: 'hamigaki',
+    date: '2026-12-16',
+    cat: 'print',
+    title: 'はみがきシール台紙',
+    tagline: 'できたら1マスずつ、シールをぺたり',
+    desc: '年と月をえらぶと、1日1マスのカレンダー型シール台紙ができます。あさ・よるの2マスにもできます。',
+    tags: ['A4', '名前入り', 'あさ・よる対応'],
+    thumb: '<div class="mini">' + '<i class="on"></i>'.repeat(11) + '<i></i>'.repeat(10) + '</div>'
+  },
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = new Date(); today.setHours(0,0,0,0);
+const isNew = t => { const [y,m,d] = t.date.split('-').map(Number); return (today - new Date(y, m-1, d)) / 864e5 <= 30; };
+const thumb = t => t.thumb.startsWith('img:') ? `<img src="${esc(t.thumb.slice(4))}" alt="" style="width:100%;height:100%;object-fit:cover">` : t.thumb;
+const sorted = [...TOOLS].sort((a,b) => b.date.localeCompare(a.date));
+
+// あたらしいツール（新しい順に3つまで）
+$('newList').innerHTML = sorted.slice(0,3).map(t => `
+  <article class="feature">
+    <div class="th">${isNew(t) ? '<span class="new">NEW</span>' : ''}${thumb(t)}</div>
+    <div class="tx">
+      <h3>${esc(t.title)}</h3>
+      <p class="tag">${esc(t.tagline)}</p>
+      <p>${esc(t.desc)}</p>
+      <a class="btn" href="${esc(t.id)}/">つかう</a>
+    </div>
+  </article>`).join('');
+
+// カテゴリ（ツールがあるものだけ表示）
+let cat = 'all';
+const counts = {}; TOOLS.forEach(t => counts[t.cat] = (counts[t.cat]||0) + 1);
+const chipList = [['all','すべて',TOOLS.length], ...Object.keys(CATS).filter(k => counts[k]).map(k => [k, CATS[k], counts[k]])];
+function drawChips(){
+  $('chips').innerHTML = chipList.map(([k,l,n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cat}">${esc(l)}<small>${n}</small></button>`).join('');
+}
+function drawRows(){
+  const q = $('q').value.trim().toLowerCase();
+  const hit = sorted.filter(t => (cat === 'all' || t.cat === cat) &&
+    (!q || [t.title, t.tagline, t.desc, ...t.tags].join(' ').toLowerCase().includes(q)));
+  $('rows').innerHTML = hit.length ? hit.map(t => `
+    <article class="row">
+      <div class="th">${isNew(t) ? '<span class="new">NEW</span>' : ''}${thumb(t)}</div>
+      <div class="tx">
+        <span class="cat">${esc(CATS[t.cat] || '')}</span>
+        <h3>${esc(t.title)}</h3>
+        <p>${esc(t.desc)}</p>
+        <ul>${t.tags.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+      </div>
+      <a class="btn" href="${esc(t.id)}/">つかう</a>
+    </article>`).join('') : '<p class="empty">みつかりませんでした。ほかのことばで さがしてみてください。</p>';
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.k; drawChips(); drawRows(); });
+$('q').addEventListener('input', drawRows);
+drawChips(); drawRows();
+$('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
